@@ -53,7 +53,7 @@
               "label": "查找计划同期预算、定向和落地页变更",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 0.4,
+              "elapsed_ms": 0.3,
               "evidence_ids": [
                 "E3"
               ]
@@ -63,7 +63,7 @@
               "label": "查询素材 CTR、曝光占比和点击缺口",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 11.4,
+              "elapsed_ms": 11.2,
               "evidence_ids": [
                 "E4"
               ]
@@ -73,7 +73,7 @@
               "label": "检索相关投放复盘与创意优化 SOP",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 2.8,
+              "elapsed_ms": 2.6,
               "evidence_ids": [
                 "E5"
               ]
@@ -95,9 +95,9 @@
         {
           "case": "QC02/2026-12-04/cpa",
           "detected": true,
-          "mode": "rules",
-          "fallback": "provider_error",
-          "model": null,
+          "mode": "model",
+          "fallback": null,
+          "model": "qwen3-1.7b-local",
           "baseline": 42.326861,
           "current": 105.502222,
           "change": 1.49256,
@@ -145,7 +145,7 @@
               "label": "查询素材 CTR、曝光占比和点击缺口",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 9.7,
+              "elapsed_ms": 9.4,
               "evidence_ids": [
                 "E4"
               ]
@@ -209,7 +209,7 @@
               "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 0.1,
+              "elapsed_ms": 0.2,
               "evidence_ids": [
                 "E2"
               ]
@@ -219,7 +219,7 @@
               "label": "查找计划同期预算、定向和落地页变更",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 0.3,
+              "elapsed_ms": 0.4,
               "evidence_ids": [
                 "E3"
               ]
@@ -229,7 +229,7 @@
               "label": "查询素材 CTR、曝光占比和点击缺口",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 11.9,
+              "elapsed_ms": 12.9,
               "evidence_ids": [
                 "E4"
               ]
@@ -239,7 +239,7 @@
               "label": "检索相关投放复盘与创意优化 SOP",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 0.2,
+              "elapsed_ms": 0.3,
               "evidence_ids": [
                 "E5"
               ]
@@ -261,9 +261,9 @@
         {
           "case": "QC04/2026-12-02/spend",
           "detected": true,
-          "mode": "rules",
-          "fallback": "provider_error",
-          "model": null,
+          "mode": "model",
+          "fallback": null,
+          "model": "qwen3-1.7b-local",
           "baseline": 2452.312857,
           "current": 4599.9,
           "change": 0.875739,
@@ -301,7 +301,7 @@
               "label": "查找计划同期预算、定向和落地页变更",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 0.4,
+              "elapsed_ms": 0.3,
               "evidence_ids": [
                 "E3"
               ]
@@ -311,7 +311,7 @@
               "label": "查询素材 CTR、曝光占比和点击缺口",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 9.7,
+              "elapsed_ms": 13.8,
               "evidence_ids": [
                 "E4"
               ]
@@ -321,7 +321,7 @@
               "label": "检索相关投放复盘与创意优化 SOP",
               "cached": false,
               "caller": "workflow",
-              "elapsed_ms": 0.2,
+              "elapsed_ms": 0.4,
               "evidence_ids": [
                 "E5"
               ]

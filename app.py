@@ -116,7 +116,8 @@ def database():
         yield conn
 
 
-Db = Annotated[psycopg.Connection, Depends(database)]
+# Commit writes before their response is sent, including a new visitor's session cookie.
+Db = Annotated[psycopg.Connection, Depends(database, scope="function")]
 ScopeQuery = Annotated[Filters, Query()]
 
 

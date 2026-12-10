@@ -83,7 +83,7 @@ def _local_provider():
     return urlsplit(os.getenv("DASHSCOPE_BASE_URL", DEFAULT_ENDPOINT)).hostname in {"127.0.0.1", "::1", "localhost"}
 
 
-def _chat(client, messages, *, tools=None, timeout=8):
+def _chat(client, messages, *, tools=None, timeout=12):
     model = os.getenv("ADPILOT_MODEL", "qwen-plus")
     base = os.getenv("DASHSCOPE_BASE_URL", DEFAULT_ENDPOINT).rstrip("/")
     body = {"model": model, "messages": messages, "enable_thinking": False, "temperature": 0}
@@ -275,12 +275,21 @@ def _live_decisions(tools, alert, hypotheses, actions):
             detail = tools.run(name, "model")
             messages.append({"role": "tool", "tool_call_id": call["id"],
                              "content": json.dumps(detail, ensure_ascii=False)})
+        default_order = {
+            "facts": [item["id"] for item in tools.evidence.values()],
+            "hypotheses": [item["id"] for item in hypotheses],
+            "actions": [item["id"] for item in actions],
+        }
+        priority = [{"id": item["id"], "title": item["title"]} for item in hypotheses]
         messages.append({
             "role": "user",
-            "content": ("只返回 JSON，字段为 facts、hypotheses、actions，值为候选 ID 列表。"
-                        "按业务优先级排序，保留每个已支持的假设，勿生成额外文字或数字。候选数据为："
-                        + json.dumps({"facts": list(tools.evidence.values()), "hypotheses": hypotheses, "actions": actions},
-                                     ensure_ascii=False)),
+            "content": (
+                "返回一个 JSON 对象。按照相关程度排列证据和建议，保留全部原因 ID。"
+                "只有下面 JSON 中的候选 ID 可以使用。默认顺序是 "
+                + json.dumps(default_order, ensure_ascii=False)
+                + "。原因候选含义是 " + json.dumps(priority, ensure_ascii=False)
+                + "。只输出 JSON。"
+            ),
         })
         choice = Decisions.model_validate_json(_chat(client, messages)["content"])
     evidence_ids = {item["id"] for item in tools.evidence.values()}
@@ -321,16 +330,19 @@ def diagnose(conn, scope, workspace, key, *, force=False, use_provider=True):
             fallback = "quota"
         except (httpx.HTTPError, KeyError, IndexError, ValueError, TypeError):
             fallback = "provider_error"
+    facts = list(tools.evidence.values())
     if choice:
         hypotheses_by_id = {item["id"]: item for item in hypotheses}
         actions_by_id = {item["id"]: item for item in actions}
+        facts_by_id = {item["id"]: item for item in facts}
+        facts = [facts_by_id[key] for key in dict.fromkeys([*choice.facts, *facts_by_id])]
         hypotheses = [hypotheses_by_id[key] for key in dict.fromkeys(choice.hypotheses)]
         actions = [actions_by_id[key] for key in dict.fromkeys(choice.actions)]
     diagnosis_id = uuid4()
     result = {
         "id": str(diagnosis_id), "alert": alert, "mode": mode, "fallback": fallback,
         "model": os.getenv("ADPILOT_MODEL", "qwen-plus") if mode == "model" else None,
-        "facts": list(tools.evidence.values()), "hypotheses": hypotheses, "actions": actions,
+        "facts": facts, "hypotheses": hypotheses, "actions": actions,
         "sops": tools.sops, "trace": tools.trace,
     }
     row = conn.execute(
