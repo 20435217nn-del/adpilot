@@ -1,0 +1,23 @@
+[project]
+name = "adpilot"
+version = "0.1.0"
+description = "Advertising delivery and creative decision workspace"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.135.0,<1",
+    "httpx>=0.28,<1",
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1.1,<2",
+    "python-multipart>=0.0.20,<1",
+    "uvicorn>=0.35,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.vercel]
+entrypoint = "app:app"

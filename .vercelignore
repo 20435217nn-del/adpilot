@@ -1,0 +1,10 @@
+.env
+.env.*
+.venv
+.local
+.neon
+node_modules
+dist
+test-results
+playwright-report
+.git

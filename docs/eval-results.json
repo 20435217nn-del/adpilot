@@ -1,0 +1,1032 @@
+{
+  "synthetic": true,
+  "live_requested": false,
+  "runs": [
+    {
+      "seed": 4079,
+      "precision": 1.0,
+      "recall": 1.0,
+      "normal_control_alerts": 0,
+      "false_positives": [],
+      "missed": [],
+      "cases": [
+        {
+          "case": "QC01/2026-12-07/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 48.511193,
+          "current": 71.372419,
+          "change": 0.471257,
+          "expected_causes": [
+            "creative"
+          ],
+          "hypotheses": [
+            "creative"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.3,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 11.5,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 2.7,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC02/2026-12-04/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 42.326861,
+          "current": 105.502222,
+          "change": 1.49256,
+          "expected_causes": [
+            "conversion"
+          ],
+          "hypotheses": [
+            "conversion"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.4,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 8.9,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC03/2026-12-05/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 43.885548,
+          "current": 92.341818,
+          "change": 1.104151,
+          "expected_causes": [
+            "conversion",
+            "cost"
+          ],
+          "hypotheses": [
+            "conversion",
+            "cost"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.3,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 8.5,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC04/2026-12-02/spend",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 2452.312857,
+          "current": 4599.9,
+          "change": 0.875739,
+          "expected_causes": [
+            "budget"
+          ],
+          "hypotheses": [
+            "budget"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 7.4,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC05/2026-12-07/freshness",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": null,
+          "current": null,
+          "change": null,
+          "expected_causes": [
+            "delay"
+          ],
+          "hypotheses": [
+            "delay"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        }
+      ]
+    },
+    {
+      "seed": 6251,
+      "precision": 1.0,
+      "recall": 1.0,
+      "normal_control_alerts": 0,
+      "false_positives": [],
+      "missed": [],
+      "cases": [
+        {
+          "case": "QC01/2026-12-07/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 44.982542,
+          "current": 71.000625,
+          "change": 0.578404,
+          "expected_causes": [
+            "creative"
+          ],
+          "hypotheses": [
+            "creative"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.3,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 9.2,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC02/2026-12-04/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 46.085286,
+          "current": 105.176071,
+          "change": 1.282205,
+          "expected_causes": [
+            "conversion"
+          ],
+          "hypotheses": [
+            "conversion"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.3,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 8.7,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC03/2026-12-05/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 44.255967,
+          "current": 103.850541,
+          "change": 1.346588,
+          "expected_causes": [
+            "conversion",
+            "cost"
+          ],
+          "hypotheses": [
+            "conversion",
+            "cost"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.4,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 8.2,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.4,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC04/2026-12-02/spend",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 2420.042857,
+          "current": 4270.81,
+          "change": 0.764766,
+          "expected_causes": [
+            "budget"
+          ],
+          "hypotheses": [
+            "budget"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 8.1,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC05/2026-12-07/freshness",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": null,
+          "current": null,
+          "change": null,
+          "expected_causes": [
+            "delay"
+          ],
+          "hypotheses": [
+            "delay"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        }
+      ]
+    },
+    {
+      "seed": 12331,
+      "precision": 1.0,
+      "recall": 1.0,
+      "normal_control_alerts": 0,
+      "false_positives": [],
+      "missed": [],
+      "cases": [
+        {
+          "case": "QC01/2026-12-07/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 47.947504,
+          "current": 71.238413,
+          "change": 0.485759,
+          "expected_causes": [
+            "creative"
+          ],
+          "hypotheses": [
+            "creative"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.3,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 8.5,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC02/2026-12-04/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 46.54043,
+          "current": 108.292143,
+          "change": 1.32684,
+          "expected_causes": [
+            "conversion"
+          ],
+          "hypotheses": [
+            "conversion"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 7.7,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC03/2026-12-05/cpa",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 44.571678,
+          "current": 116.368182,
+          "change": 1.61081,
+          "expected_causes": [
+            "conversion",
+            "cost"
+          ],
+          "hypotheses": [
+            "conversion",
+            "cost"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.1,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 7.5,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC04/2026-12-02/spend",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": 2474.681429,
+          "current": 4292.81,
+          "change": 0.734692,
+          "expected_causes": [
+            "budget"
+          ],
+          "hypotheses": [
+            "budget"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "decompose_cpa",
+              "label": "查询基线与当日表现，计算 CPM、CTR、CVR 对变动的作用",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "tool": "get_change_events",
+              "label": "查找计划同期预算、定向和落地页变更",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "tool": "rank_creatives",
+              "label": "查询素材 CTR、曝光占比和点击缺口",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 8.5,
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        },
+        {
+          "case": "QC05/2026-12-07/freshness",
+          "detected": true,
+          "mode": "rules",
+          "fallback": "not_configured",
+          "model": null,
+          "baseline": null,
+          "current": null,
+          "change": null,
+          "expected_causes": [
+            "delay"
+          ],
+          "hypotheses": [
+            "delay"
+          ],
+          "cause_check": true,
+          "tools_check": true,
+          "tool_trace": [
+            {
+              "tool": "get_freshness",
+              "label": "核对转化数据到齐状态、来源和样本量",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.0,
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "tool": "retrieve_sop",
+              "label": "检索相关投放复盘与创意优化 SOP",
+              "cached": false,
+              "caller": "workflow",
+              "elapsed_ms": 0.2,
+              "evidence_ids": [
+                "E5"
+              ]
+            }
+          ],
+          "sop_check": true,
+          "unsupported_references": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+name: AdPilot checks
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local-ci
+          POSTGRES_DB: adpilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:local-ci@127.0.0.1:5432/adpilot
+      ADPILOT_TEST_DATABASE_URL: postgresql://postgres:local-ci@127.0.0.1:5432/adpilot
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - run: uv run python -m adpilot.evaluate
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          uv run python -m adpilot.cli seed
+          uv run uvicorn app:app --host 127.0.0.1 --port 8010 > /tmp/adpilot-ci.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8010/api/health; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8010/api/health
+          npm run test:e2e

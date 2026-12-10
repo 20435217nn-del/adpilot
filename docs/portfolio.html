@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>AdPilot · 求职作品说明</title>
+  <style>
+    @page { size: A4; margin: 12mm 13mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 184mm; color: #1a2236; font: 11px/1.62 "Microsoft YaHei", "PingFang SC", Arial, sans-serif; }
+    h1, h2, p, figure { margin: 0; }
+    a { color: #5638c4; text-decoration: none; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; padding-bottom: 11px; border-bottom: 1px solid #e5def5; }
+    h1 { letter-spacing: -1.45px; font: 790 47px/1.12 Arial, sans-serif; }
+    .subtitle { margin-top: 2px; font-size: 16px; font-weight: 750; }
+    .purpose { margin-top: 7px; color: #5b4c83; background: #f0ebff; border-radius: 5px; padding: 5px 8px; font-size: 10px; white-space: nowrap; }
+    .summary { margin: 9px 0 11px; color: #53637d; }
+    figure { overflow: hidden; border: 1px solid #e1def0; border-radius: 7px; background: #f7f8fc; }
+    figure img { width: 100%; display: block; }
+    figcaption { padding: 3px 8px; color: #65738a; font-size: 9px; background: #faf9fe; }
+    section { margin-top: 12px; }
+    h2 { font-size: 13px; letter-spacing: .02em; padding: 0 0 4px; color: #262148; }
+    .case { background: #f5f1ff; border: 1px solid #e9e0fc; border-radius: 7px; padding: 8px 10px; }
+    .case p { color: #52446e; }
+    .numbers { margin: 3px 0 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .numbers div { border-left: 2px solid #c0aafa; padding-left: 7px; }
+    .numbers strong, .numbers span { display: block; }
+    .numbers strong { font: 750 16px/1.35 Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    .numbers span { color: #58497c; font-size: 9px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .columns > div { padding: 0 5px 0 0; }
+    .columns p { color: #566580; }
+    footer { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0 0; margin-top: 10px; border-top: 1px solid #e5def5; color: #65738a; font-size: 9px; }
+  </style>
+</head>
+<body>
+  <div class="header"><div><h1>AdPilot</h1><p class="subtitle">AI 广告投放与创意决策工作台</p></div>
+    <p class="purpose">求职作品 · 广告行业 AI 应用</p></div>
+  <p class="summary">给广告投手、编导和项目负责人一个可追溯的决策流程。将多平台日报的口径、异常排查、素材优化和执行复查连接起来。面试演示采用虚构个护品牌「沐序」。</p>
+  <figure><img src="dashboard.webp" alt="AdPilot 投放总览的指标、趋势与异常列表"><figcaption>投放总览 · 巨量千川主投账户 · 模拟数据</figcaption></figure>
+  <section class="case">
+    <h2>一条千川 CPA 告警如何转成优化任务</h2>
+    <div class="numbers">
+      <div><strong>¥48.53 → ¥70.30</strong><span>七日到齐基线 → 异常日成交 CPA</span></div>
+      <div><strong>67.1%</strong><span>优先排查素材的异常日曝光占比</span></div>
+      <div><strong>2.28% → 3.45%</strong><span>回放中执行前后各三天的计划 CTR</span></div>
+    </div>
+    <p>CPA 上升 44.9%，CTR 下滑是优先排查线索。工作台按素材估算点击缺口并回链原始报表行，结合 SOP 提出新开头测试。复查记录同口径的模拟变化。</p>
+  </section>
+  <section class="columns">
+    <div><h2>产品与工程</h2><p>React、ECharts 和 FastAPI 提供工作台。PostgreSQL 保存原始行、修订版本和任务。SQL 汇总基础量，Python 计算比率、告警和归因线索。Vercel 托管页面和接口，Neon 持久化数据。</p></div>
+    <div><h2>AI 与评测</h2><p>Qwen 调用受约束的分析工具，检索带版本的 SOP，并引用系统提供的证据。12 项本地后端测试、4 条浏览器流程及 15 条独立种子场景已通过。评测成绩和观察结果基于合成数据。</p></div>
+  </section>
+  <footer><span>AdPilot · 一页作品说明</span><a href="https://github.com/20435217nn-del/adpilot">查看 GitHub 源码与 README</a></footer>
+</body>
+</html>
