@@ -4,7 +4,6 @@ import logging
 import os
 from datetime import date, timedelta
 from dataclasses import replace
-from pathlib import Path
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -373,5 +372,5 @@ def unknown_api(path: str):
     raise AppError("接口不存在。", 404)
 
 
-if Path("dist").is_dir() or os.getenv("VERCEL"):
-    app.frontend("/", directory="dist", fallback="index.html")
+# Vercel discovers the frontend during analysis, before Vite has created dist.
+app.frontend("/", directory="dist", fallback="index.html", check_dir=False)

@@ -38,7 +38,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: |
           uv run python -m adpilot.cli seed
-          uv run uvicorn app:app --host 127.0.0.1 --port 8010 > /tmp/adpilot-ci.log 2>&1 &
+          .venv/bin/uvicorn app:app --host 127.0.0.1 --port 8010 > /tmp/adpilot-ci.log 2>&1 &
+          ADPILOT_SERVER_PID=$!
+          trap 'kill "$ADPILOT_SERVER_PID" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:8010/api/health; then break; fi
             sleep 1
